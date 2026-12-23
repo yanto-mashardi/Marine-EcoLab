@@ -1,0 +1,10 @@
+{
+  "VESSEL_ID_REPLACE_ME": {
+    "gt": 1200,
+    "dwt": 500,
+    "mcr": 1200,
+    "vref": 12,
+    "rref": 900,
+    "aux": 24
+  }
+}
