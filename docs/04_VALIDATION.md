@@ -48,3 +48,5 @@ python validation.py path/private.csv --profiles path/vessel_profiles.json --out
 9. Optimasi energi: evaluasi dengan matched/paired voyage atau counterfactual terkalibrasi, ketidakpastian BBM, ETA, safety limits. Tidak menguji rekomendasi dengan langsung mengirim command ke kapal.
 ## Artefak
 `data/telemetry_synthetic.csv`: 16 sampel fiktif, 4 voyage. `data/validation_synthetic_report.json`: 16 accepted, 8 holdout; **screening false** karena bukan data nyata. Jangan dipublikasikan sebagai hasil eksperimen.
+
+Gateway ke validator: gunakan `prepare_telemetry.py` untuk menyelaraskan JSONL raw dari ESP32/PLC ke reference CSV privat, kemudian tinjau quality=pending_review, source timestamps serta field yang hilang sebelum menandai accepted. Tidak ada promosi otomatis ke accepted.

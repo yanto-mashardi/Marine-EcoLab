@@ -16,3 +16,4 @@ Prototipe penelitian independen efisiensi energi kapal, simulasi gerak dan akuis
 6. [Riwayat](CHANGELOG.md)
 
 Branch `development` untuk iterasi. `main` hanya setelah review dan bukti pengujian. Perangkat keras hanya menerima/membaca sinyal; tidak ada perintah aktuator. Jangan unggah data kapal nyata, credential, identitas awak, atau konfigurasi jaringan ke repo publik.
+- Join awal gateway → CSV: `python prepare_telemetry.py --help`; output wajib ditinjau (pending_review) sebelum validator.

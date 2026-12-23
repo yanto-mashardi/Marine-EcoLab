@@ -15,3 +15,9 @@ python gateway.py --output telemetry_live/plc.jsonl --count 60 plc --config /pat
 ```
 ## Status
 Unit test serial parser dan mock Modbus server lokal (function 04), bukan hardware-in-the-loop. Kompilasi firmware, uji serial fisik, uji PLC vendor, kalibrasi dan verifikasi loading jaringan belum dilakukan. HTML offline tidak membuka socket/serial otomatis: data masuk lewat CSV. Python gateway terpisah menjaga aplikasi sebagai advisory.
+
+## Penyelarasan awal ke CSV
+`prepare_telemetry.py` melakukan nearest-neighbor join satu-ke-satu maksimum 2 s pada waktu terima gateway terhadap reference CSV (timestamp UTC, vessel_id, voyage_id, ship, kolom lain sesuai kontrak). Mempertahankan data reference yang sudah ada; nilai hilang tetap kosong. Semua baris output diberi quality=pending_review. Hasil join ini bukan sinkronisasi sensor yang tervalidasi; periksa offset dan jitter perangkat di laboratorium dan lakukan QC sebelum memberi accepted. Waspadai data suplai BBM tanpa return/aux. Jalankan:
+```
+python prepare_telemetry.py telemetry_live/esp32.jsonl reference_private.csv prepared_private.csv --source esp32_serial
+```
