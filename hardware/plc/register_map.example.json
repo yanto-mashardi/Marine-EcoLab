@@ -1,0 +1,11 @@
+{
+  "approved_map": false,
+  "host": "127.0.0.1",
+  "port": 502,
+  "unit": 1,
+  "registers": {
+    "rpm": {"address": 0, "type": "u16", "scale": 1},
+    "fuel_supply_lph": {"address": 1, "type": "u16", "scale": 0.1},
+    "fuel_return_lph": {"address": 2, "type": "u16", "scale": 0.1}
+  }
+}
