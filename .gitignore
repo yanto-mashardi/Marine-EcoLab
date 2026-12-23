@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+.env
+.venv/
+data/private/
+telemetry_live/

@@ -1,0 +1,75 @@
+{
+  "schema": "marine-ecolab-validation-v1",
+  "accepted": 16,
+  "rejected": 0,
+  "coverage": 1.0,
+  "max_gap_seconds": 5.0,
+  "calibration_groups": [
+    [
+      "SYN-01",
+      "VOY-1"
+    ],
+    [
+      "SYN-01",
+      "VOY-2"
+    ]
+  ],
+  "holdout_groups": [
+    [
+      "SYN-01",
+      "VOY-3"
+    ],
+    [
+      "SYN-01",
+      "VOY-4"
+    ]
+  ],
+  "heldout_samples": 8,
+  "real_only": false,
+  "scores": {
+    "stw_obs": {
+      "n": 8,
+      "MAE": 0.09987094255981965,
+      "RMSE": 0.09987098854480665,
+      "bias": -0.09987094255981965,
+      "NMAE_percent": 1.070485476818904,
+      "threshold": 0.5,
+      "threshold_metric": "MAE kn",
+      "within_threshold": true
+    },
+    "sog_obs": {
+      "n": 8,
+      "MAE": 0.10012905744017964,
+      "RMSE": 0.10012910330662558,
+      "bias": 0.10012905744017964,
+      "NMAE_percent": 1.0732521296980506,
+      "threshold": 0.5,
+      "threshold_metric": "MAE kn",
+      "within_threshold": true
+    },
+    "fuel_lph_obs": {
+      "n": 8,
+      "MAE": 3.734153779211262,
+      "RMSE": 3.736639893723135,
+      "bias": -3.734153779211262,
+      "NMAE_percent": 2.4391288208769213,
+      "threshold": 10.0,
+      "threshold_metric": "NMAE %",
+      "within_threshold": true
+    },
+    "shaft_kw_obs": {
+      "n": 8,
+      "MAE": 10.2362849794239,
+      "RMSE": 10.247517312848794,
+      "bias": 10.2362849794239,
+      "NMAE_percent": 2.040831438101916,
+      "threshold": 10.0,
+      "threshold_metric": "NMAE %",
+      "within_threshold": true
+    }
+  },
+  "screening_pass": false,
+  "status": "INSUFFICIENT_OR_SYNTHETIC",
+  "reject_details": [],
+  "note": "Uncalibrated baseline; no parameter fitting. Gate is provisional, not certification."
+}

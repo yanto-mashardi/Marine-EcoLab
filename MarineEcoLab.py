@@ -1,11 +1,13 @@
 """Marine EcoLab desktop; Python 3 + standard tkinter. Educational, independent prototype."""
 import csv
+import json
 import math
 import time
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from model import PRESETS, DEFAULT, solve
 from motion_view import MotionView
+from validation import validate
 
 BG='#edf3f5'; INK='#173449'; TEAL='#078b83'; A='#71869e'
 FIELDS=[
@@ -35,6 +37,7 @@ class App(tk.Tk):
         ttk.Button(side,text='Hitung & terapkan',style='Accent.TButton',command=self.apply).pack(fill='x',pady=(12,6))
         ttk.Button(side,text='Ekspor CSV',command=self.export).pack(fill='x')
         ttk.Button(side,text='3D / Gerak 6DOF',command=lambda:MotionView(self)).pack(fill='x',pady=6)
+        ttk.Button(side,text='Validasi CSV kapal',command=self.validate_data).pack(fill='x',pady=6)
         ttk.Button(side,text='Asumsi model',command=self.help).pack(fill='x',pady=6)
         self.summary=tk.Label(right,bg='white',fg=INK,font=('Segoe UI',14,'bold'),anchor='w',justify='left',padx=12,pady=12);self.summary.pack(fill='x')
         self.notice=tk.Label(right,bg='#eaf7f5',fg=INK,anchor='w',justify='left',wraplength=620,padx=10,pady=8);self.notice.pack(fill='x',pady=8)
@@ -105,6 +108,23 @@ class App(tk.Tk):
             writer=csv.writer(file);writer.writerow(['skenario','parameter','nilai'])
             for s,m in [('input',self.c),('A_manual',self.a),('B_DSS',self.b),('optimizer',{'feasible_candidates':self.n,'all_candidates':self.total})]:
                 for k,v in m.items():writer.writerow([s,k,v])
+    def validate_data(self):
+        csvpath=filedialog.askopenfilename(title='Pilih CSV telemetri',filetypes=[('CSV','*.csv')])
+        if not csvpath:return
+        profile=None
+        if messagebox.askyesno('Profil kapal','Gunakan profil kapal nyata (JSON)? Untuk contoh sintetis pilih Tidak.'):
+            profile=filedialog.askopenfilename(title='Pilih JSON profil kapal',filetypes=[('JSON','*.json')])
+            if not profile:return
+        try:r=validate(csvpath,profile)
+        except (OSError,ValueError,KeyError) as e:messagebox.showerror('Validasi gagal',str(e));return
+        win=tk.Toplevel(self);win.title('Laporan validasi');win.geometry('680x540')
+        report=tk.Text(win,wrap='word');report.pack(fill='both',expand=True)
+        report.insert('1.0',json.dumps(r,indent=2));report.configure(state='disabled')
+        def save():
+            name=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('JSON','*.json')])
+            if name:
+                with open(name,'w',encoding='utf8') as f:json.dump(r,f,indent=2,allow_nan=False)
+        ttk.Button(win,text='Simpan laporan JSON',command=save).pack(pady=8)
     def help(self):
-        messagebox.showinfo('Asumsi model','Daya ∝ RPM³; STW dikoreksi oleh faktor muatan, gelombang, angin. SOG = STW + arus. BBM dari daya, SFOC ilustratif, dan BBM bantu. CO₂ = liter × 0,84 × 3,206. Optimasi grid 5 RPM meminimalkan BBM dengan STW ≥ 3 kn, daya ≤ 90% MCR, dan ETA sesuai batas. Jika tidak layak, pilih alternatif tercepat dalam batas daya dan STW. Indeks tahunan adalah proyeksi berdasarkan riwayat dan intensitas pelayaran berulang; bukan rating IMO. Model belum dikalibrasi, tanpa dinamika 6DOF, AI atau integrasi sensor.')
+        messagebox.showinfo('Asumsi model','Daya ∝ RPM³; STW dikoreksi oleh faktor muatan, gelombang, angin. SOG = STW + arus. BBM dari daya, SFOC ilustratif, dan BBM bantu. CO₂ = liter × 0,84 × 3,206. Optimasi grid 5 RPM meminimalkan BBM dengan STW ≥ 3 kn, daya ≤ 90% MCR, dan ETA sesuai batas. Jika tidak layak, pilih alternatif tercepat dalam batas daya dan STW. Indeks tahunan adalah proyeksi berdasarkan riwayat dan intensitas pelayaran berulang; bukan rating IMO. Model belum dikalibrasi, Gerak 6DOF linear ilustratif pada panel terpisah; gateway sensor read-only; AI belum tersedia.')
 if __name__=='__main__':App().mainloop()
