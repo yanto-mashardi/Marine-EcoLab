@@ -5,6 +5,7 @@ import time
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from model import PRESETS, DEFAULT, solve
+from motion_view import MotionView
 
 BG='#edf3f5'; INK='#173449'; TEAL='#078b83'; A='#71869e'
 FIELDS=[
@@ -33,6 +34,7 @@ class App(tk.Tk):
             row=tk.Frame(side,bg='white');row.pack(fill='x',pady=2);label(row,l).pack(side='left');ttk.Entry(row,textvariable=self.vars[k],width=10).pack(side='right',padx=(5,0))
         ttk.Button(side,text='Hitung & terapkan',style='Accent.TButton',command=self.apply).pack(fill='x',pady=(12,6))
         ttk.Button(side,text='Ekspor CSV',command=self.export).pack(fill='x')
+        ttk.Button(side,text='3D / Gerak 6DOF',command=lambda:MotionView(self)).pack(fill='x',pady=6)
         ttk.Button(side,text='Asumsi model',command=self.help).pack(fill='x',pady=6)
         self.summary=tk.Label(right,bg='white',fg=INK,font=('Segoe UI',14,'bold'),anchor='w',justify='left',padx=12,pady=12);self.summary.pack(fill='x')
         self.notice=tk.Label(right,bg='#eaf7f5',fg=INK,anchor='w',justify='left',wraplength=620,padx=10,pady=8);self.notice.pack(fill='x',pady=8)
